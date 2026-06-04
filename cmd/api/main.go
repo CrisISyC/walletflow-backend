@@ -6,10 +6,9 @@ import (
 	"os"
 
 	"walletflow-backend/internal/database"
+	"walletflow-backend/internal/router"
 
 	"github.com/joho/godotenv"
-
-	"github.com/gin-gonic/gin"
 )
 
 func main() {
@@ -28,18 +27,16 @@ func main() {
 
 	defer db.Close()
 
-	// Crear servidor
 	PORT := os.Getenv("PORT")
 
-	fmt.Print("Port: ", PORT)
-	router := gin.Default()
+	fmt.Println("Port:", PORT)
 
-	router.GET("/health", health)
+	// Crear servidor con rutas
+	r := router.SetupRouter(db)
 
-	router.Run(":" + PORT)
-}
+	err = r.Run(":" + PORT)
 
-func health(ctx *gin.Context) {
-
-	ctx.String(200, "Service Up")
+	if err != nil {
+		log.Fatal("Error starting server:", err)
+	}
 }
