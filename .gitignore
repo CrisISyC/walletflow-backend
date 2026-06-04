@@ -1,0 +1,101 @@
+# ======================
+# Go
+# ======================
+
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+/bin/
+/build/
+
+# Test output
+*.test
+*.out
+
+# Coverage
+coverage.out
+coverage.html
+
+
+# ======================
+# Environment variables
+# ======================
+
+.env
+.env.local
+.env.production
+
+# Example env is allowed
+!.env.example
+
+
+# ======================
+# IDE / Editors
+# ======================
+
+# VS Code
+.vscode/
+
+# IntelliJ / GoLand
+.idea/
+
+# Vim
+*.swp
+*.swo
+
+
+# ======================
+# OS
+# ======================
+
+.DS_Store
+Thumbs.db
+
+
+# ======================
+# Docker
+# ======================
+
+# Volumes created by docker compose
+postgres-data/
+data/
+
+# Docker override
+docker-compose.override.yml
+
+
+# ======================
+# Logs
+# ======================
+
+*.log
+logs/
+
+
+# ======================
+# Temporary files
+# ======================
+
+tmp/
+temp/
+*.tmp
+
+
+# ======================
+# Dependencies
+# ======================
+
+# Go modules usually DO NOT ignore these
+# because go.mod/go.sum should be committed
+
+# ======================
+# Database
+# ======================
+
+*.sql.bak
+*.dump
