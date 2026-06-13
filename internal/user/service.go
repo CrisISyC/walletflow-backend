@@ -47,3 +47,14 @@ func (s *UserService) CreateUser(user User) (*User, error) {
 
 	return &user, nil
 }
+
+func (s *UserService) FindUserById(id int) (*User, error) {
+
+	user, err := s.repository.FindById(id)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return user, nil
+}

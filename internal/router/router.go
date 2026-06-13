@@ -31,6 +31,7 @@ func SetupRouter(db *sql.DB) *gin.Engine {
 	userRoutes := r.Group("/users")
 	{
 		userRoutes.POST("", userHandler.CreateUser)
+		userRoutes.GET("/:id", userHandler.FindById)
 	}
 
 	// AUTH MODULE

@@ -31,7 +31,7 @@ func (r *UserRepository) FindByEmail(email string) (*User, error) {
 	var user User
 
 	query := `
-		SELECT id, name, email, password, created_at
+		SELECT id, name, email, created_at
 		FROM users
 		WHERE email = $1
 	`
@@ -40,7 +40,29 @@ func (r *UserRepository) FindByEmail(email string) (*User, error) {
 		&user.ID,
 		&user.Name,
 		&user.Email,
-		&user.Password,
+		&user.CreatedAt,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}
+
+func (r *UserRepository) FindById(id int) (*User, error) {
+	var user User
+
+	query := `
+		SELECT id, name, email, created_at
+		FROM users
+		WHERE id = $1
+	`
+
+	err := r.db.QueryRow(query, id).Scan(
+		&user.ID,
+		&user.Name,
+		&user.Email,
 		&user.CreatedAt,
 	)
 
